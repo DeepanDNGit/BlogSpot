@@ -1,3 +1,32 @@
  body {
     background-color: #e4e7af;
 }
+
+/* Blog Card */
+.blog-card {
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    align-items: flex-start;
+}
+
+/* Blog Image */
+.blog-card img {
+    width: 140px;
+    height: 100px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* Blog Content */
+.blog-card .flex-grow-1 {
+    min-width: 0;
+}
+
+/* Blog Description - ONE LINE */
+.Post-description {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
