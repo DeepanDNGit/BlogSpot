@@ -14,14 +14,20 @@
                 <div class="col-lg-4 col-mg-6">
                     <div class="blog-card d-flex gap-4">
 
-                        <img src= "https://placehold.co/300x300" alt="Post Image">
+                        <img style= "height: 300; width: 300px;" src= "{{ post.img_url }}" alt="....">
 
-                        <div class="flex-grow-1">
+                        <div class="flex-grow-1" style="min-width: 0;">
                             <h5 class="Post-title">{{post.title}}</h5>
 
-                            <p class="Post-description">
+                            <p class="Post-description"
+                               style="
+                                        white-space: nowrap;
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                        width: 100%
+                               ">
                                 {{post.content}}
-                                Some quick example text for the post content.
+                                
                             </p>
 
                             <div class="d-flex justify content-between align-items-center">
