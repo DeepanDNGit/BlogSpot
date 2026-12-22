@@ -85,6 +85,9 @@ class Command(BaseCommand):
             "https://picsum.photos/id/20/800/400",
         ]
 
+        # if not (len(title) == len(contents) == len(img_urls)):
+        #     raise ValueError("Sample data lists have different lengths")
+        
         for title, content, img_url in zip(title, contents, img_urls):
             Post.objects.create(title=title, content=content, img_url=img_url)
             
