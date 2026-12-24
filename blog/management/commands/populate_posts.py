@@ -1,7 +1,8 @@
 from typing import Any
 
-from blog.models import Post
+from blog.models import Post, Category
 from django.core.management.base import BaseCommand
+import random
 
 
 
@@ -85,10 +86,13 @@ class Command(BaseCommand):
             "https://picsum.photos/id/20/800/400",
         ]
 
+        
+        categories= Category.objects.all()
         # if not (len(title) == len(contents) == len(img_urls)):
         #     raise ValueError("Sample data lists have different lengths")
         
         for title, content, img_url in zip(title, contents, img_urls):
-            Post.objects.create(title=title, content=content, img_url=img_url)
+            category= random.choice(categories)
+            Post.objects.create(title=title, content=content, img_url=img_url, category=category)
             
         self.stdout.write(self.style.SUCCESS('Successfully populated the post table with sample data!!.'))
