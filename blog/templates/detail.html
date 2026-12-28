@@ -10,7 +10,7 @@
             <!-- Main Post -->
             <div class="col-lg-8">
 
-                <h1>Post Title</h1>
+                <h1>{{post.title}} <small style="font-size: 18px"> ({{post.category.name}})</small></h1>
 
                 <p class="text-muted">
                     Posted on {{post.created_at | date:" F j, Y"}}
@@ -31,19 +31,17 @@
 
             <!-- Related Posts -->
             <div class="col-lg-4">
+                <div class="card mt-3">
+                    <div class="card-body">
 
-                <div class="border rounded p-3">
-
-                    <h5>Related Posts</h5>
-
-                    <a href="#" class="d-block">Post 1</a>
-
-                    <a href="#" class="d-block">Post 2</a>
-
-                    <a href="#" class="d-block">Post 3</a>
-
-                </div>
-
+                        <h5 class="card-title">Related Posts</h5>
+                        <ul class="list-unstyled"> 
+                        {% for related_post in related_posts %}  
+                        <li><a href="{% url 'blog:detail' slug=related_post.slug %}">{{related_post.title}}</a></li>
+                        {% endfor %}
+                
+                    </div>
+                </div>    
             </div>
 
         </div>
