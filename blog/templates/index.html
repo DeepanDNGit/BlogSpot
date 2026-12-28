@@ -8,8 +8,8 @@
         <h2 class="page-title">{{ blog_title }}</h2>
 
         <div class="row g-4">
-            {% if posts %}
-                {% for post in posts %}
+            {% if page_obj %}
+                {% for post in page_obj %}
             <!-- Card 1 -->
                 <div class="col-lg-4 col-mg-6">
                     <div class="blog-card d-flex gap-4">
@@ -34,7 +34,8 @@
                                 <a href="{% url 'blog:detail' slug=post.slug %}">Read More</a>
                                 
                             <!-- <a href="#" class="read-more">Read more</a> -->
-                                <span class="Categeory"> Sports </span>
+                                <!-- <span class="Categeory" "text-decoration-none text-dark fw-bold" href="#"> {{post.category.name}} </span> -->
+                                <a class="text-decoration-none text-dark fw-bold " href="#"> {{post.category.name}} </a>
                             </div>
 
                         </div>
